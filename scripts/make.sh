@@ -50,5 +50,6 @@ ffmpeg -hide_banner -i mix.wav -af volumedetect -f null - 2>&1 | grep -E "mean_v
 # ---- picture + sound ----
 ffmpeg -y -hide_banner -loglevel warning -i clip.mp4 -i mix.wav -vf "drawbox=x=0:y=${BY}:w=iw:h=${BH}:color=0x04121C:t=fill,drawbox=x=0:y=${BY}:w=iw:h=2:color=0x4A545C:t=fill,drawtext=fontfile=${FONT}:textfile=ticker.txt:fontsize=${FS}:fontcolor=0xF0F2F0:x='${X0}-t*${SP}':y=${Y}" -map 0:v -map 1:a -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart out/fleshoid_ticker.mp4
 ffmpeg -y -hide_banner -loglevel error -i out/fleshoid_ticker.mp4 -vn -c:a libmp3lame -b:a 128k out/soundtrack.mp3 || true
+ffmpeg -y -hide_banner -loglevel error -ss 1.2 -i out/fleshoid_ticker.mp4 -frames:v 1 -q:v 3 out/poster.jpg || true
 ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name -of default=nw=1 out/fleshoid_ticker.mp4
 ls -la out *.wav
