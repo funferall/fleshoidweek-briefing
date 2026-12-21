@@ -11,7 +11,14 @@ jobs:
       - name: deps
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng
+      - name: voice model
+        run: |
+          curl -fsSL -o piper.tar.gz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
+          tar xzf piper.tar.gz
+          curl -fsSL -o ryan.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/en_US-ryan-high.onnx"
+          curl -fsSL -o ryan.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/en_US-ryan-high.onnx.json"
+          ls -la piper/ryan.onnx
       - name: get clip
         run: |
           curl -fsSL -o clip.mp4 https://preview.funferall.party/vid/clip67.mp4
@@ -24,5 +31,5 @@ jobs:
           git config user.name thoth-bot
           git config user.email thoth@users.noreply.github.com
           git add -f out
-          git commit -m "Ticking chyron composite" || echo nothing
+          git commit -m "Ticking chyron composite with sound" || echo nothing
           git push
