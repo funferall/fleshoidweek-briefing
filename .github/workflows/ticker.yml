@@ -1,0 +1,28 @@
+name: ticker
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: get clip
+        run: |
+          curl -fsSL -o clip.mp4 https://preview.funferall.party/vid/clip67.mp4
+          ls -la clip.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,duration -of default=nw=1 clip.mp4
+      - name: compose
+        run: bash scripts/make.sh
+      - name: commit
+        run: |
+          git config user.name thoth-bot
+          git config user.email thoth@users.noreply.github.com
+          git add -f out
+          git commit -m "Ticking chyron composite" || echo nothing
+          git push
