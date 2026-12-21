@@ -10,26 +10,33 @@ jobs:
       - uses: actions/checkout@v4
       - name: deps
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng
+          sudo apt-get update -qq >> diag.log 2>&1
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng libgomp1 >> diag.log 2>&1 || echo "apt rc=$?" >> diag.log
       - name: voice model
         run: |
-          curl -fsSL -o piper.tar.gz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
-          tar xzf piper.tar.gz
-          curl -fsSL -o ryan.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/en_US-ryan-high.onnx"
-          curl -fsSL -o ryan.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/en_US-ryan-high.onnx.json"
-          ls -la piper/ryan.onnx
+          curl -sSL -o piper.tar.gz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz; echo "piper dl rc=$?" >> diag.log
+          ls -la piper.tar.gz >> diag.log 2>&1
+          tar xzf piper.tar.gz >> diag.log 2>&1; echo "tar rc=$?" >> diag.log
+          ls -la piper 2>&1 | head -20 >> diag.log
+          curl -sSL -o ryan.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/en_US-ryan-high.onnx"; echo "onnx dl rc=$?" >> diag.log
+          curl -sSL -o ryan.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/en_US-ryan-high.onnx.json"; echo "json dl rc=$?" >> diag.log
+          ls -la ryan.onnx ryan.onnx.json >> diag.log 2>&1
+          file piper/piper >> diag.log 2>&1 || true
+          ./piper/piper --help >> diag.log 2>&1 | head -5; echo "piper help rc=$?" >> diag.log
       - name: get clip
         run: |
-          curl -fsSL -o clip.mp4 https://preview.funferall.party/vid/clip67.mp4
-          ls -la clip.mp4
-          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,duration -of default=nw=1 clip.mp4
+          curl -sSL -o clip.mp4 https://preview.funferall.party/vid/clip67.mp4; echo "clip dl rc=$?" >> diag.log
+          ls -la clip.mp4 >> diag.log 2>&1
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,duration -of default=nw=1 clip.mp4 >> diag.log 2>&1
       - name: compose
-        run: bash scripts/make.sh
-      - name: commit
         run: |
+          bash scripts/make.sh >> diag.log 2>&1; echo "compose rc=$?" >> diag.log
+      - name: commit
+        if: always()
+        run: |
+          tail -60 diag.log
           git config user.name thoth-bot
           git config user.email thoth@users.noreply.github.com
-          git add -f out
+          git add -f out diag.log 2>/dev/null || true
           git commit -m "Ticking chyron composite with sound" || echo nothing
-          git push
+          git push || true
