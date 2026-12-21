@@ -1,5 +1,5 @@
 Selecting previously unselected package libasyncns0:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214573 files and directories currently installed.)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214874 files and directories currently installed.)
 Preparing to unpack .../00-libasyncns0_0.8-7_amd64v3.deb ...
 Unpacking libasyncns0:amd64 (0.8-7) ...
 Selecting previously unselected package libflac14:amd64.
@@ -392,11 +392,11 @@ No user sessions are running outdated binaries.
 
 No VM guests are running outdated hypervisor (qemu) binaries on this host.
 piper dl rc=0
--rw-r--r-- 1 runner runner 26460462 Dec 21 13:18 piper.tar.gz
+-rw-r--r-- 1 runner runner 26460462 Dec 21 13:22 piper.tar.gz
 tar rc=0
 total 33784
 drwxr-xr-x 4 runner runner     4096 Nov 14  2023 .
-drwxr-xr-x 7 runner runner     4096 Dec 21 13:18 ..
+drwxr-xr-x 7 runner runner     4096 Dec 21 13:22 ..
 -rw-r--r-- 1 runner runner    32776 Nov 14  2023 espeak-ng
 drwxr-xr-x 4 runner runner     4096 Nov 14  2023 espeak-ng-data
 lrwxrwxrwx 1 runner runner       17 Nov 14  2023 libespeak-ng.so -> libespeak-ng.so.1
@@ -413,9 +413,8 @@ lrwxrwxrwx 1 runner runner       27 Nov 14  2023 libpiper_phonemize.so.1 -> libp
 drwxr-xr-x 2 runner runner     4096 Nov 14  2023 pkgconfig
 onnx dl rc=0
 json dl rc=0
--rw-r--r-- 1 runner runner 120786792 Dec 21 13:18 ryan.onnx
--rw-r--r-- 1 runner runner      4166 Dec 21 13:18 ryan.onnx.json
-piper/piper: ELF 64-bit LSB pie executable, x86-64, version 1 (GNU/Linux), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=c74711e6308ac3ff43bff0d33c652570ee79a463, for GNU/Linux 3.2.0, not stripped
+-rw-r--r-- 1 runner runner 120786792 Dec 21 13:22 ryan.onnx
+-rw-r--r-- 1 runner runner      4166 Dec 21 13:22 ryan.onnx.json
 
 usage: ./piper/piper [options]
 
@@ -439,7 +438,7 @@ options:
 
 piper help rc=0
 clip dl rc=0
--rw-r--r-- 1 runner runner 1226620 Dec 21 13:18 clip.mp4
+-rw-r--r-- 1 runner runner 1226620 Dec 21 13:22 clip.mp4
 width=1312
 height=768
 r_frame_rate=24/1
@@ -449,21 +448,21 @@ fontsize=28 y=702 bandy=686 bandh=82 speed=170.56 x0=-1574
 v1.wav
 v2.wav
 --- voice levels ---
-[Parsed_volumedetect_0 @ 0x7fbd00002000] mean_volume: -17.9 dB
-[Parsed_volumedetect_0 @ 0x7fbd00002000] max_volume: -3.0 dB
+[Parsed_volumedetect_0 @ 0x7f1818002000] mean_volume: -17.8 dB
+[Parsed_volumedetect_0 @ 0x7f1818002000] max_volume: -3.0 dB
 --- mix levels ---
-[Parsed_volumedetect_0 @ 0x7fad48002000] mean_volume: -17.1 dB
-[Parsed_volumedetect_0 @ 0x7fad48002000] max_volume: -1.9 dB
-[aist#1:0/pcm_s16le @ 0x5558538a6b80] Guessed Channel Layout: mono
--rw-r--r-- 1 runner runner  728974 Dec 21 13:19 mix.wav
--rw-r--r-- 1 runner runner  230914 Dec 21 13:18 v1.wav
--rw-r--r-- 1 runner runner  125204 Dec 21 13:19 v2.wav
--rw-r--r-- 1 runner runner 1550142 Dec 21 13:19 voice.wav
+[Parsed_volumedetect_0 @ 0x7f92ac002000] mean_volume: -16.9 dB
+[Parsed_volumedetect_0 @ 0x7f92ac002000] max_volume: -1.4 dB
+[aist#1:0/pcm_s16le @ 0x5603006b4b80] Guessed Channel Layout: mono
+-rw-r--r-- 1 runner runner  728974 Dec 21 13:22 mix.wav
+-rw-r--r-- 1 runner runner  235010 Dec 21 13:22 v1.wav
+-rw-r--r-- 1 runner runner  124180 Dec 21 13:22 v2.wav
+-rw-r--r-- 1 runner runner 1563518 Dec 21 13:22 voice.wav
 
 out:
-total 2196
-drwxr-xr-x 2 runner runner    4096 Dec 21 13:19 .
-drwxr-xr-x 7 runner runner    4096 Dec 21 13:19 ..
--rw-r--r-- 1 runner runner 2115013 Dec 21 13:19 fleshoid_ticker.mp4
--rw-r--r-- 1 runner runner  122643 Dec 21 13:19 soundtrack.mp3
+total 2200
+drwxr-xr-x 2 runner runner    4096 Dec 21 13:22 .
+drwxr-xr-x 7 runner runner    4096 Dec 21 13:22 ..
+-rw-r--r-- 1 runner runner 2118502 Dec 21 13:22 fleshoid_ticker.mp4
+-rw-r--r-- 1 runner runner  122643 Dec 21 13:22 soundtrack.mp3
 compose rc=0
