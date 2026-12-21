@@ -16,11 +16,11 @@ clip dl rc=0
 duration=8.000000
 dims 1312 x 768, duration 8.000000
 fontsize=28 y=702 bandy=686 bandh=82 speed=170.56 x0=-1574
-voice duration 8.456375s, tempo 1.1351 (chain 1.2075)
-[Parsed_volumedetect_0 @ 0x7f6e48002000] mean_volume: -17.8 dB
-[Parsed_volumedetect_0 @ 0x7f6e48002000] max_volume: -2.9 dB
-[Parsed_volumedetect_0 @ 0x7f2008002000] mean_volume: -16.8 dB
-[Parsed_volumedetect_0 @ 0x7f2008002000] max_volume: -1.5 dB
+voice duration 8.398333s, tempo 1.1273 (chain 1.1992)
+[Parsed_volumedetect_0 @ 0x7f5c6c002000] mean_volume: -18.5 dB
+[Parsed_volumedetect_0 @ 0x7f5c6c002000] max_volume: -2.9 dB
+[Parsed_volumedetect_0 @ 0x7f7a94002000] mean_volume: -17.5 dB
+[Parsed_volumedetect_0 @ 0x7f7a94002000] max_volume: -1.7 dB
 codec_name=h264
 codec_type=video
 codec_name=aac

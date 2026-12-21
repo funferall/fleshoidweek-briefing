@@ -395,8 +395,8 @@ piper dl rc=0
 tar rc=0
 onnx dl rc=0
 json dl rc=0
--rw-r--r-- 1 runner runner 120786792 Dec 21 13:31 ryan.onnx
--rw-r--r-- 1 runner runner      4166 Dec 21 13:31 ryan.onnx.json
+-rw-r--r-- 1 runner runner 120786792 Dec 21 17:16 ryan.onnx
+-rw-r--r-- 1 runner runner      4166 Dec 21 17:16 ryan.onnx.json
 
 usage: ./piper/piper [options]
 
@@ -428,28 +428,29 @@ dims 1312 x 768, duration 8.000000
 fontsize=28 y=702 bandy=686 bandh=82 speed=170.56 x0=-1574
 v1.wav
 v2.wav
-voice duration 8.456375s, tempo 1.1351 (chain 1.2075)
+voice duration 8.398333s, tempo 1.1273 (chain 1.1992)
 --- voice levels ---
-[Parsed_volumedetect_0 @ 0x7f6e48002000] mean_volume: -17.8 dB
-[Parsed_volumedetect_0 @ 0x7f6e48002000] max_volume: -2.9 dB
+[Parsed_volumedetect_0 @ 0x7f5c6c002000] mean_volume: -18.5 dB
+[Parsed_volumedetect_0 @ 0x7f5c6c002000] max_volume: -2.9 dB
 --- mix levels ---
-[Parsed_volumedetect_0 @ 0x7f2008002000] mean_volume: -16.8 dB
-[Parsed_volumedetect_0 @ 0x7f2008002000] max_volume: -1.5 dB
-[aist#1:0/pcm_s16le @ 0x5566b717db80] Guessed Channel Layout: mono
+[Parsed_volumedetect_0 @ 0x7f7a94002000] mean_volume: -17.5 dB
+[Parsed_volumedetect_0 @ 0x7f7a94002000] max_volume: -1.7 dB
+[aist#1:0/pcm_s16le @ 0x564074039b80] Guessed Channel Layout: mono
 codec_name=h264
 codec_type=video
 codec_name=aac
 codec_type=audio
 duration=7.822000
--rw-r--r-- 1 runner runner  751054 Dec 21 13:31 mix.wav
--rw-r--r-- 1 runner runner  246786 Dec 21 13:31 v1.wav
--rw-r--r-- 1 runner runner  126228 Dec 21 13:31 v2.wav
--rw-r--r-- 1 runner runner 1623702 Dec 21 13:31 voice.wav
+-rw-r--r-- 1 runner runner  751054 Dec 21 17:16 mix.wav
+-rw-r--r-- 1 runner runner  242690 Dec 21 17:16 v1.wav
+-rw-r--r-- 1 runner runner  127764 Dec 21 17:16 v2.wav
+-rw-r--r-- 1 runner runner 1612558 Dec 21 17:16 voice.wav
 
 out:
-total 2252
-drwxr-xr-x 2 runner runner    4096 Dec 21 13:26 .
-drwxr-xr-x 7 runner runner    4096 Dec 21 13:31 ..
--rw-r--r-- 1 runner runner 2167894 Dec 21 13:31 fleshoid_ticker.mp4
--rw-r--r-- 1 runner runner  126483 Dec 21 13:31 soundtrack.mp3
+total 2376
+drwxr-xr-x 2 runner runner    4096 Dec 21 17:16 .
+drwxr-xr-x 7 runner runner    4096 Dec 21 17:16 ..
+-rw-r--r-- 1 runner runner 2167194 Dec 21 17:16 fleshoid_ticker.mp4
+-rw-r--r-- 1 runner runner  124917 Dec 21 17:16 poster.jpg
+-rw-r--r-- 1 runner runner  126483 Dec 21 17:16 soundtrack.mp3
 compose rc=0
