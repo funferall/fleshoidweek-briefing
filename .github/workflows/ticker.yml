@@ -10,6 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: deps
         run: |
+          rm -f diag.log
           sudo apt-get update -qq >> diag.log 2>&1
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng libgomp1 >> diag.log 2>&1 || echo "apt rc=$?" >> diag.log
       - name: voice model
@@ -21,7 +22,6 @@ jobs:
           curl -sSL -o ryan.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/en_US-ryan-high.onnx"; echo "onnx dl rc=$?" >> diag.log
           curl -sSL -o ryan.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ryan/high/en_US-ryan-high.onnx.json"; echo "json dl rc=$?" >> diag.log
           ls -la ryan.onnx ryan.onnx.json >> diag.log 2>&1
-          file piper/piper >> diag.log 2>&1 || true
           ./piper/piper --help >> diag.log 2>&1 | head -5; echo "piper help rc=$?" >> diag.log
       - name: get clip
         run: |
@@ -34,9 +34,10 @@ jobs:
       - name: commit
         if: always()
         run: |
-          tail -60 diag.log
+          { echo "--- summary ---"; grep -aE "piper|onnx|tar rc|dims |fontsize|mean_volume|max_volume|WARN|rc=|Duration|Audio:|Stream" diag.log | tail -45; } > summary.txt
+          cat summary.txt
           git config user.name thoth-bot
           git config user.email thoth@users.noreply.github.com
-          git add -f out diag.log 2>/dev/null || true
+          git add -f out diag.log summary.txt 2>/dev/null || true
           git commit -m "Ticking chyron composite with sound" || echo nothing
           git push || true
